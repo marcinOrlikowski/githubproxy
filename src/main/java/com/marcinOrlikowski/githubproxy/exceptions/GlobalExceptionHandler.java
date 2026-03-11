@@ -29,20 +29,16 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(FeignException.class)
     public ResponseEntity<ErrorDto> handleGenericFeignException(FeignException ex) {
-
         HttpStatus status = HttpStatus.resolve(ex.status());
-
         if (status == null) {
-            status = HttpStatus.INTERNAL_SERVER_ERROR; // Zabezpieczenie na wypadek nietypowych kodów
+            status = HttpStatus.INTERNAL_SERVER_ERROR;
         }
-
         ErrorDto errorDto = new ErrorDto(
                 ex.status(),
                 status.getReasonPhrase(),
                 ex.getMessage(),
                 LocalDateTime.now()
         );
-
         log.error("Github API error: {}", ex.getMessage());
         return new ResponseEntity<>(errorDto, status);
     }

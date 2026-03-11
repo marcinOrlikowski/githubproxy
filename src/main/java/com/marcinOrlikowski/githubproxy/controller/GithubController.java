@@ -14,42 +14,42 @@ public class GithubController {
     @GetMapping("/repositories/{owner}/{repository-name}")
     RepositoryDto getRepository(
             @PathVariable("owner") String owner,
-            @PathVariable("repository-name") String repo
+            @PathVariable("repository-name") String repositoryName
     ) {
-        return githubService.getRepository(owner, repo);
+        return githubService.getRepository(owner, repositoryName);
     }
 
     @GetMapping("/local/repositories/{owner}/{repository-name}")
     RepositoryDto getLocalRepository(
             @PathVariable("owner") String owner,
-            @PathVariable("repository-name") String repo
+            @PathVariable("repository-name") String repositoryName
     ) {
-        return githubService.getLocalRepository(owner, repo);
+        return githubService.getLocalRepository(owner, repositoryName);
     }
 
     @PostMapping("/repositories/{owner}/{repository-name}")
     @ResponseStatus(HttpStatus.CREATED)
     RepositoryDto getRepositoryAndSave(
             @PathVariable("owner") String owner,
-            @PathVariable("repository-name") String repo
+            @PathVariable("repository-name") String repositoryName
     ) {
-        return githubService.getRepositoryAndSave(owner, repo);
+        return githubService.getRepositoryAndSave(owner, repositoryName);
     }
 
     @DeleteMapping("/repositories/{owner}/{repository-name}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void deleteLocalRepository(
             @PathVariable("owner") String owner,
-            @PathVariable("repository-name") String repo
+            @PathVariable("repository-name") String repositoryName
     ) {
-        githubService.deleteLocalRepository(owner, repo);
+        githubService.deleteLocalRepository(owner, repositoryName);
     }
 
     @PutMapping("/repositories/{owner}/{repository-name}")
     RepositoryDto updateLocalRepository(
             @PathVariable("owner") String owner
-            , @PathVariable("repository-name") String repo
+            , @PathVariable("repository-name") String repositoryName
     ) {
-        return githubService.updateLocalRepository(owner, repo);
+        return githubService.updateLocalRepository(owner, repositoryName);
     }
 }

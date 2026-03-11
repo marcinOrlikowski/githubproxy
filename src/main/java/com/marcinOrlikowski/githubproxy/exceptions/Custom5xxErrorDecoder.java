@@ -7,6 +7,7 @@ import feign.codec.ErrorDecoder;
 import org.springframework.http.HttpStatus;
 
 public class Custom5xxErrorDecoder implements ErrorDecoder {
+    ErrorDecoder defaultDecoder = new ErrorDecoder.Default();
     @Override
     public Exception decode(String methodKey, Response response) {
         FeignException feignException = FeignException.errorStatus(methodKey, response);
@@ -21,11 +22,11 @@ public class Custom5xxErrorDecoder implements ErrorDecoder {
                         feignException.getMessage(),
                         response.request().httpMethod(),
                         feignException,
-                        50L, // The retry interval
+                        50L,
                         response.request());
             }
             default -> {
-                return feignException;
+                return defaultDecoder.decode(methodKey, response);
             }
         }
     }

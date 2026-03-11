@@ -1,6 +1,5 @@
 package com.marcinOrlikowski.githubproxy.client;
 
-
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.tomakehurst.wiremock.WireMockServer;

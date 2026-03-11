@@ -12,7 +12,6 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
-
 import java.time.LocalDateTime;
 
 import static org.mockito.Mockito.*;
@@ -48,7 +47,7 @@ public class GithubControllerTest {
     }
 
     @Test
-    void getLocalRepository_ShouldReturn200AndRepositoryDto_WhenRepositoryExistsInDbv() throws Exception {
+    void getLocalRepository_ShouldReturn200AndRepositoryDto_WhenRepositoryExists() throws Exception {
         LocalDateTime time = LocalDateTime.of(2050, 1, 1, 10, 0);
         RepositoryDto repositoryDto = new RepositoryDto("name", "desc", "url",
                 0L, time);
